@@ -46,7 +46,7 @@ const Controls = ({
 
         <button className="pill-btn blue" onClick={onNext} aria-label="Próximo">
           <span className="material-icons">skip_next</span>
-          <span className="pill-label">Next</span>
+          <span className="pill-label">Próximo</span>
         </button>
 
         <button className="pill-btn red" onClick={onStop} aria-label="Terminar">
@@ -59,31 +59,31 @@ const Controls = ({
 
   return (
     <div className="controls-bar">
-      <button className="ctrl-btn mute" onClick={onMute} title={isMuted ? "Unmute" : "Mute"}>
+      <button className="ctrl-btn mute" onClick={onMute} title={isMuted ? "Ligar microfone" : "Silenciar"} aria-label={isMuted ? "Ligar microfone" : "Silenciar"}>
         <span className="material-icons">{isMuted ? 'mic_off' : 'mic'}</span>
-        <span className="btn-label">{isMuted ? "[OFF]" : "MUTE"}</span>
+        <span className="btn-label">{isMuted ? "MIC OFF" : "MIC"}</span>
       </button>
-      <button className="ctrl-btn camera" onClick={onVideoOff} title={isVideoOff ? "Video On" : "Video Off"}>
+      <button className="ctrl-btn camera" onClick={onVideoOff} title={isVideoOff ? "Ligar câmara" : "Desligar câmara"} aria-label={isVideoOff ? "Ligar câmara" : "Desligar câmara"}>
         <span className="material-icons">{isVideoOff ? 'videocam_off' : 'videocam'}</span>
-        <span className="btn-label">{isVideoOff ? "[OFF]" : "CAM"}</span>
+        <span className="btn-label">{isVideoOff ? "CÂM OFF" : "CÂM"}</span>
       </button>
       {hasMultipleCameras && (
-        <button className="ctrl-btn camera-switch" onClick={onSwitchCamera} title="Switch Camera">
+        <button className="ctrl-btn camera-switch" onClick={onSwitchCamera} title="Trocar câmara" aria-label="Trocar câmara">
           <span className="material-icons">cameraswitch</span>
           <span className="btn-label">TROCAR</span>
         </button>
       )}
       <button className="ctrl-btn next-btn" onClick={onNext}>
         <span className="material-icons">skip_next</span>
-        NEXT
+        PRÓXIMO
       </button>
       <button className="ctrl-btn report" onClick={onReport}>
         <span className="material-icons">flag</span>
-        <span className="btn-label">REPORT</span>
+        <span className="btn-label">DENUNCIAR</span>
       </button>
       <button className="ctrl-btn stop" onClick={onStop}>
         <span className="material-icons">close</span>
-        <span className="btn-label">STOP</span>
+        <span className="btn-label">TERMINAR</span>
       </button>
     </div>
   );

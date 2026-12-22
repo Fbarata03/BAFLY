@@ -1,0 +1,62 @@
+.nf-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: #0a0a0b;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.nf-logo {
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.nf-logo .logo-ba { color: #00ff88; }
+.nf-logo .logo-fly { color: #ffffff; }
+
+.nf-code {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #00ff88;
+}
+
+.nf-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.nf-text {
+  margin: 0 0 12px;
+  max-width: 360px;
+  color: #b4b4bb;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: #00ff88;
+  color: #000000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nf-btn:hover { opacity: 0.9; }
+
+.nf-btn:focus-visible {
+  outline: 2px solid #00ff88;
+  outline-offset: 3px;
+}

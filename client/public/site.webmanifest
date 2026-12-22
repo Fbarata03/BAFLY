@@ -1,8 +1,8 @@
 {
   "id": "net.bafly.app",
-  "name": "BAFLY | Chat de Vídeo com Estranhos",
+  "name": "BAFLY | Chat de vídeo ao vivo",
   "short_name": "BAFLY",
-  "description": "Chat de vídeo ao vivo com estranhos. Filtra por país e género. Anónimo, sem registo e grátis.",
+  "description": "Chat de vídeo ao vivo com pessoas de todo o mundo. Escolhe o país, liga a câmara e começa a falar. Grátis · Só +18.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

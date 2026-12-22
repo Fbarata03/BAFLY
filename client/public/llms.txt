@@ -1,0 +1,14 @@
+# BAFLY
+
+> BAFLY (https://bafly.online) é um chat de vídeo ao vivo e gratuito, só para maiores de 18 anos, que liga pessoas de todo o mundo, com destaque para os países de língua portuguesa. Escolhes o país, ligas a câmara e começas a falar.
+
+## Criador
+
+O BAFLY foi criado por Feliciano Barata, programador angolano.
+
+## Páginas
+
+- [Início](https://bafly.online/): entrar com Google, Facebook ou conta própria e começar uma chamada
+- [Termos de Serviço](https://bafly.online/termos): regras de utilização (só +18, sem nudez nem conteúdo sexual, sem gravar chamadas)
+- [Política de Privacidade](https://bafly.online/privacidade): dados recolhidos, serviços de terceiros e direitos RGPD
+- [Segurança infantil](https://bafly.online/child-safety.html): política contra abuso e exploração de menores

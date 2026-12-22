@@ -24,6 +24,7 @@
   font-weight: 900;
   letter-spacing: -1.5px;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .logo-ba { color: #00ff88; }
@@ -34,17 +35,18 @@
   gap: 24px;
 }
 
-.legal-nav span {
+.legal-nav a {
   color: #a0a0a0;
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 500;
   transition: color 0.2s;
   padding-bottom: 2px;
+  text-decoration: none;
 }
 
-.legal-nav span:hover { color: #ffffff; }
-.legal-nav span.active {
+.legal-nav a:hover { color: #ffffff; }
+.legal-nav a.active {
   color: #00ff88;
   border-bottom: 2px solid #00ff88;
 }
@@ -115,8 +117,10 @@
   justify-content: space-between;
   padding: 20px 40px calc(env(safe-area-inset-bottom, 0px) + 20px);
   border-top: 1px solid rgba(255,255,255,0.08);
-  color: #555;
+  color: #8a8a8a;
   font-size: 0.85rem;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .legal-footer button {
@@ -151,7 +155,7 @@
     gap: 16px;
   }
 
-  .legal-nav span {
+  .legal-nav a {
     font-size: 0.85rem;
   }
 
@@ -175,3 +179,5 @@
   .legal-content p,
   .legal-content ul { font-size: 0.9rem; }
 }
+
+.legal-content a { color: #00ff88; }

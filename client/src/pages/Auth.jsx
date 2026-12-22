@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import usePageMeta from '../usePageMeta';
 import './Auth.css';
 
 const PROD_BACKEND = "https://api.bafly.online";
@@ -19,6 +20,9 @@ const Auth = () => {
 
   const params = new URLSearchParams(location.search);
   const mode = params.get('mode') || 'login';
+  usePageMeta(mode === 'register'
+    ? { title: 'Criar conta | BAFLY', description: 'Cria a tua conta no BAFLY e começa a conversar por vídeo. Grátis, só para maiores de 18 anos.', path: '/auth?mode=register' }
+    : { title: 'Entrar | BAFLY', description: 'Entra no BAFLY com Google, Facebook ou com o teu utilizador e começa a conversar por vídeo.', path: '/auth' });
 
   useEffect(() => {
     // Clear messages when switching modes

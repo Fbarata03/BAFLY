@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { socket } from '../socket';
 import BanScreen from '../components/BanScreen';
+import usePageMeta from '../usePageMeta';
+import { openPrivacySettings } from '../consent';
 import landingBg from '../assets/landing-cover.png';
 import './Landing.css';
 
@@ -33,112 +35,11 @@ const GENDER_OPTIONS = [
   { value: 'Female', label: 'Feminino' },
 ];
 
-const CATCHLINES = {
-  pt: 'O próximo clique pode mudar tudo.',
-  es: 'El próximo clic puede cambiarlo todo.',
-  fr: 'Le prochain clic peut tout changer.',
-  de: 'Der nächste Klick kann alles verändern.',
-  it: 'Il prossimo clic può cambiare tutto.',
-  ru: 'Следующий клик может изменить всё.',
-  ar: 'النقرة التالية قد تغيّر كل شيء.',
-  ja: '次のクリックがすべてを変えるかもしれない。',
-  ko: '다음 클릭이 모든 것을 바꿀 수 있다.',
-  zh: '下一次点击，可能改变一切。',
-  tr: 'Bir sonraki tıklama her şeyi değiştirebilir.',
-  pl: 'Następne kliknięcie może zmienić wszystko.',
-  nl: 'De volgende klik kan alles veranderen.',
-  hi: 'अगला क्लिक सब कुछ बदल सकता है।',
-  en: 'The next click might change everything.',
-};
+// O contador só aparece a partir deste valor, para não mostrar uma sala vazia.
+const MIN_VISIBLE_ONLINE = 20;
 
-const getCatchline = (cc) => {
-  if (!cc) return CATCHLINES.en;
-  if (PT_COUNTRIES && PT_COUNTRIES.has(cc)) return CATCHLINES.pt;
-  if (ES_COUNTRIES && ES_COUNTRIES.has(cc)) return CATCHLINES.es;
-  if (FR_COUNTRIES && FR_COUNTRIES.has(cc)) return CATCHLINES.fr;
-  if (DE_COUNTRIES && DE_COUNTRIES.has(cc)) return CATCHLINES.de;
-  if (IT_COUNTRIES && IT_COUNTRIES.has(cc)) return CATCHLINES.it;
-  if (RU_COUNTRIES && RU_COUNTRIES.has(cc)) return CATCHLINES.ru;
-  if (AR_COUNTRIES && AR_COUNTRIES.has(cc)) return CATCHLINES.ar;
-  if (JA_COUNTRIES && JA_COUNTRIES.has(cc)) return CATCHLINES.ja;
-  if (KO_COUNTRIES && KO_COUNTRIES.has(cc)) return CATCHLINES.ko;
-  if (ZH_COUNTRIES && ZH_COUNTRIES.has(cc)) return CATCHLINES.zh;
-  if (TR_COUNTRIES && TR_COUNTRIES.has(cc)) return CATCHLINES.tr;
-  if (PL_COUNTRIES && PL_COUNTRIES.has(cc)) return CATCHLINES.pl;
-  if (NL_COUNTRIES && NL_COUNTRIES.has(cc)) return CATCHLINES.nl;
-  if (HI_COUNTRIES && HI_COUNTRIES.has(cc)) return CATCHLINES.hi;
-  return CATCHLINES.en;
-};
-
-const TAGLINES = {
-  pt: ['Encontra estranhos.', 'Sem filtros.', 'Só vibes.'],
-  es: ['Conoce extraños.', 'Sin filtros.', 'Solo vibras.'],
-  fr: ['Rencontre des inconnus.', 'Sans filtres.', 'Juste des vibes.'],
-  de: ['Triff Fremde.', 'Keine Filter.', 'Einfach Vibes.'],
-  it: ['Incontra sconosciuti.', 'Nessun filtro.', 'Solo vibes.'],
-  ru: ['Знакомься.', 'Без фильтров.', 'Только вайбы.'],
-  ar: ['قابل غرباء.', 'بلا فلاتر.', 'فقط الأجواء.'],
-  ja: ['見知らぬ人に会おう。', 'フィルターなし。', 'ただのバイブス。'],
-  ko: ['낯선 사람을 만나세요.', '필터 없음.', '그냥 바이브.'],
-  zh: ['遇见陌生人。', '无滤镜。', '纯粹氛围。'],
-  tr: ['Yabancılarla tanış.', 'Filtre yok.', 'Sadece vibe.'],
-  pl: ['Poznaj nieznajomych.', 'Bez filtrów.', 'Tylko wibracje.'],
-  nl: ['Ontmoet vreemden.', 'Geen filters.', 'Gewoon vibes.'],
-  hi: ['अजनबियों से मिलो.', 'कोई फिल्टर नहीं.', 'बस वाइब्स.'],
-  en: ['Meet strangers.', 'No filters.', 'Just vibes.'],
-};
-const PT_COUNTRIES = new Set(['PT','BR','AO','MZ','CV','GW','ST','TL','GQ','MO']);
-const ES_COUNTRIES = new Set(['ES','MX','AR','CO','CL','PE','VE','EC','BO','PY','UY','CR','PA','DO','HN','GT','SV','NI','CU','PR']);
-const FR_COUNTRIES = new Set(['FR','BE','CH','SN','CI','CM','ML','BF','NE','TG','BJ','GN','CD','CG','MG','DZ','TN','MA']);
-const DE_COUNTRIES = new Set(['DE','AT','LI']);
-const IT_COUNTRIES = new Set(['IT','SM']);
-const RU_COUNTRIES = new Set(['RU','BY','KZ']);
-const AR_COUNTRIES = new Set(['SA','AE','EG','IQ','SY','JO','LB','KW','QA','BH','OM','YE','LY','SD']);
-const JA_COUNTRIES = new Set(['JP']);
-const KO_COUNTRIES = new Set(['KR']);
-const ZH_COUNTRIES = new Set(['CN','TW','HK','SG']);
-const TR_COUNTRIES = new Set(['TR']);
-const PL_COUNTRIES = new Set(['PL']);
-const NL_COUNTRIES = new Set(['NL']);
-const HI_COUNTRIES = new Set(['IN']);
-
-const getBrowserCountryCode = () => {
-  const lang = (navigator.language || '').toLowerCase();
-  if (lang.startsWith('pt')) return 'PT';
-  if (lang.startsWith('es')) return 'ES';
-  if (lang.startsWith('fr')) return 'FR';
-  if (lang.startsWith('de')) return 'DE';
-  if (lang.startsWith('it')) return 'IT';
-  if (lang.startsWith('ru')) return 'RU';
-  if (lang.startsWith('ar')) return 'SA';
-  if (lang.startsWith('ja')) return 'JP';
-  if (lang.startsWith('ko')) return 'KR';
-  if (lang.startsWith('zh')) return 'CN';
-  if (lang.startsWith('tr')) return 'TR';
-  if (lang.startsWith('pl')) return 'PL';
-  if (lang.startsWith('nl')) return 'NL';
-  if (lang.startsWith('hi')) return 'IN';
-  return null;
-};
-
-const getTaglineLines = (cc) => {
-  if (!cc) return TAGLINES.en;
-  if (PT_COUNTRIES.has(cc)) return TAGLINES.pt;
-  if (ES_COUNTRIES.has(cc)) return TAGLINES.es;
-  if (FR_COUNTRIES.has(cc)) return TAGLINES.fr;
-  if (DE_COUNTRIES.has(cc)) return TAGLINES.de;
-  if (IT_COUNTRIES.has(cc)) return TAGLINES.it;
-  if (RU_COUNTRIES.has(cc)) return TAGLINES.ru;
-  if (AR_COUNTRIES.has(cc)) return TAGLINES.ar;
-  if (JA_COUNTRIES.has(cc)) return TAGLINES.ja;
-  if (KO_COUNTRIES.has(cc)) return TAGLINES.ko;
-  if (ZH_COUNTRIES.has(cc)) return TAGLINES.zh;
-  if (TR_COUNTRIES.has(cc)) return TAGLINES.tr;
-  if (PL_COUNTRIES.has(cc)) return TAGLINES.pl;
-  if (NL_COUNTRIES.has(cc)) return TAGLINES.nl;
-  if (HI_COUNTRIES.has(cc)) return TAGLINES.hi;
-  return TAGLINES.en;
-};
+const TAGLINE_LINES = ['Conhece alguém novo.', 'Agora.'];
+const CATCHLINE = 'Escolhe o país, liga a câmara e começa a falar.';
 
 const LETTER_STAGGER = 0.038;
 const LINE_START_STAGGER = 0.32;
@@ -165,11 +66,14 @@ const AnimatedTagline = ({ lines }) => (
 );
 
 const Landing = () => {
+  usePageMeta({
+    title: 'BAFLY | Chat de vídeo ao vivo · Grátis · Só +18',
+    description: 'Conhece alguém novo, agora. Escolhe o país, liga a câmara e começa a falar. Chat de vídeo grátis, só para maiores de 18 anos.',
+    path: '/',
+  });
   const [gender, setGender] = useState('Any');
   const [country, setCountry] = useState('Any');
   const [countryOptions, setCountryOptions] = useState(DEFAULT_COUNTRY_OPTIONS);
-  const [localCountryCode, setLocalCountryCode] = useState(getBrowserCountryCode);
-  const [localCountryName, setLocalCountryName] = useState(null);
   const [onlineCount, setOnlineCount] = useState(0);
   const [queueCount, setQueueCount] = useState(0);
   const navigate = useNavigate();
@@ -252,9 +156,6 @@ const Landing = () => {
       .then((r) => r.json().catch(() => ({})))
       .then((d) => {
         const code = d?.countryCode ? String(d.countryCode).toUpperCase() : null;
-        const name = d?.countryName ? String(d.countryName) : null;
-        if (code) setLocalCountryCode(code);
-        if (name) setLocalCountryName(name);
         if (code && !countryTouchedRef.current && country === 'Any') setCountry(code);
       })
       .catch(() => {});
@@ -300,35 +201,39 @@ const Landing = () => {
         <div className="nl-overlay" />
 
         <div className="nl-card">
-          <div className="nl-logo">
+          <div className="nl-logo nl-in" style={{ '--i': 0 }}>
             <span className="nl-logo-ba">BA</span>
             <span className="nl-logo-fly">FLY</span>
           </div>
 
-          <h1 className="nl-title">Bem-vindo ao BAFLY</h1>
-          <p className="nl-sub">MEET STRANGERS — NO LIMITS</p>
+          <h1 className="nl-title nl-in" style={{ '--i': 1 }}>Bem-vindo ao BAFLY</h1>
+          <p className="nl-sub nl-in" style={{ '--i': 1 }}>Conhece alguém novo. Agora.</p>
 
-          <div className="nl-online">
-            <span className="nl-online-dot" />
-            {(100000 + onlineCount).toLocaleString()} Conectados Agora
-          </div>
+          {onlineCount >= MIN_VISIBLE_ONLINE && (
+            <div className="nl-online nl-in" style={{ '--i': 2 }}>
+              <span className="nl-online-dot" aria-hidden="true" />
+              {onlineCount.toLocaleString('pt-PT')} online agora
+            </div>
+          )}
 
           <div className="nl-actions">
             <button
-              className="nl-btn nl-btn-fb"
+              className="nl-btn nl-btn-fb nl-in"
+              style={{ '--i': 3 }}
               onClick={() => { window.location.href = `${API_URL}/api/auth/facebook/start`; }}
             >
-              <svg className="nl-icon" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="nl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
               </svg>
               Continuar com Facebook
             </button>
 
             <button
-              className="nl-btn nl-btn-google"
+              className="nl-btn nl-btn-google nl-in"
+              style={{ '--i': 4 }}
               onClick={() => { window.location.href = `${API_URL}/api/auth/google/start`; }}
             >
-              <svg className="nl-icon" viewBox="0 0 24 24">
+              <svg className="nl-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
@@ -338,28 +243,33 @@ const Landing = () => {
             </button>
 
             <button
-              className="nl-btn nl-btn-criar"
+              className="nl-btn nl-btn-criar nl-in"
+              style={{ '--i': 5 }}
               onClick={() => navigate('/auth?mode=register')}
             >
               Criar conta
             </button>
           </div>
 
-          <div className="nl-footer">
-            <span className="nl-age">18+</span>
-            <span>Apenas para maiores de 18 anos</span>
+          <div className="nl-footer nl-in" style={{ '--i': 6 }}>
+            <span className="nl-age" aria-hidden="true">18+</span>
+            <span>Grátis · Só para maiores de 18 anos</span>
           </div>
-          <div className="nl-legal">
-            <span className="nl-legal-link" onClick={() => navigate('/termos')}>Termos de Serviço</span>
+          <div className="nl-legal nl-in" style={{ '--i': 6 }}>
+            <Link className="nl-legal-link" to="/termos">Termos de Serviço</Link>
             {' | '}
-            <span className="nl-legal-link" onClick={() => navigate('/privacidade')}>Privacidade</span>
+            <Link className="nl-legal-link" to="/privacidade">Privacidade</Link>
+            {' | '}
+            <button type="button" className="nl-legal-link nl-legal-btn" onClick={openPrivacySettings}>
+              Definições de privacidade
+            </button>
           </div>
         </div>
       </div>
     );
   }
 
-  const liveCount = (100000 + onlineCount).toLocaleString('pt-PT');
+  const showOnline = onlineCount >= MIN_VISIBLE_ONLINE;
 
   return (
     <div className="landing-page">
@@ -392,15 +302,17 @@ const Landing = () => {
 
       <main className="landing-main">
         <div className="landing-hero">
-          <AnimatedTagline lines={getTaglineLines(localCountryCode)} />
-          <p className="catchline">{getCatchline(localCountryCode)}</p>
+          <AnimatedTagline lines={TAGLINE_LINES} />
+          <p className="catchline">{CATCHLINE}</p>
         </div>
 
         <div className="console">
-          <div className="console-status">
-            <span className="console-dot" />
-            {liveCount} online agora
-          </div>
+          {showOnline && (
+            <div className="console-status">
+              <span className="console-dot" aria-hidden="true" />
+              {onlineCount.toLocaleString('pt-PT')} online agora
+            </div>
+          )}
 
           <div className="console-filters">
           <div className="filter-group">
@@ -497,9 +409,8 @@ const Landing = () => {
         </div>
 
         <div className="features">
-          <span>Anónimo</span>
-          <span>Sem registo</span>
           <span>Grátis</span>
+          <span>Só +18</span>
         </div>
       </main>
     </div>

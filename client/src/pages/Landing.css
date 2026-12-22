@@ -998,3 +998,53 @@
   .nl-card  { padding: 0 14px; }
   .nl-btn   { font-size: 0.82rem; padding: 11px 13px; }
 }
+
+/* ── Entrada do ecrã de login: um só movimento curto, em sequência ── */
+@keyframes nl-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* fill-mode backwards: após a entrada, os :hover dos botões voltam a mandar no transform */
+.nl-in {
+  animation: nl-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.nl-logo-ba {
+  animation: nl-logo-glow 1.2s 0.25s ease-out backwards;
+}
+
+@keyframes nl-logo-glow {
+  from { text-shadow: 0 0 0 rgba(0,255,136,0); }
+  50%  { text-shadow: 0 0 40px rgba(0,255,136,0.85); }
+  to   { text-shadow: 0 0 22px rgba(0,255,136,0.45); }
+}
+
+.nl-btn:focus-visible,
+.nl-legal-link:focus-visible {
+  outline: 2px solid #00ff88;
+  outline-offset: 3px;
+}
+
+.nl-legal-link { text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-in,
+  .nl-logo-ba,
+  .nl-bg-left,
+  .nl-bg-right,
+  .nl-overlay,
+  .nl-overlay::before,
+  .nl-root::after,
+  .nl-online-dot {
+    animation: none !important;
+  }
+}
+
+.nl-legal-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}

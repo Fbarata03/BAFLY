@@ -4,6 +4,7 @@ import Chat from './pages/Chat';
 import Admin from './pages/Admin';
 import Auth from './pages/Auth';
 import Legal from './pages/Legal';
+import NotFound from './pages/NotFound';
 import './App.css';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path="/auth" element={<Auth />} />
         <Route path="/termos" element={<Legal />} />
         <Route path="/privacidade" element={<Legal />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

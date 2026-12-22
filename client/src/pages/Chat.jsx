@@ -6,6 +6,7 @@ import ChatBox from "../components/ChatBox";
 import Controls from "../components/Controls";
 import ReportModal from "../components/ReportModal";
 import BanScreen from "../components/BanScreen";
+import usePageMeta from "../usePageMeta";
 import "./Chat.css";
 
 const ICE_SERVERS = {
@@ -30,6 +31,12 @@ const API_URL =
     : import.meta.env.VITE_API_URL || PROD_BACKEND;
 
 const Chat = () => {
+  usePageMeta({
+    title: 'Chamada de vídeo | BAFLY',
+    description: 'Conversa por vídeo com pessoas novas no BAFLY.',
+    path: '/chat',
+    noindex: true,
+  });
   const [status, setStatus] = useState("searching"); // 'searching', 'connected', 'disconnected'
   const [onlineCount, setOnlineCount] = useState(0);
   const [queueCount, setQueueCount] = useState(0);
@@ -801,7 +808,7 @@ const Chat = () => {
               {remoteCountryCode
                 ? <img src={`https://flagcdn.com/24x18/${remoteCountryCode.toLowerCase()}.png`} alt={remoteCountryCode} style={{width:16,height:12,borderRadius:2,marginRight:6,verticalAlign:'middle'}} />
                 : null}
-              STRANGER
+              Desconhecido
             </span>
             <span className="call-hdr-timer">
               {status === "connected"
@@ -822,7 +829,7 @@ const Chat = () => {
               }
             } catch {}
             setShowReportModal(true);
-          }} aria-label="Reportar">
+          }} aria-label="Denunciar">
             <span className="material-icons">flag</span>
           </button>
         </header>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import usePageMeta from '../usePageMeta';
 import './Admin.css';
 
 const PROD_BACKEND = "https://api.bafly.online";
@@ -20,6 +21,7 @@ const BAN_DURATIONS = [
 const expiresAt = (days) => days ? new Date(Date.now() + days * 86400000).toISOString() : null;
 
 const Admin = () => {
+  usePageMeta({ title: 'Administração | BAFLY', description: 'Painel de administração do BAFLY.', noindex: true });
   const [isLoggedIn, setIsLoggedIn] = useState(() => !!localStorage.getItem('admin_token'));
   const [tab, setTab] = useState('dashboard');
   const [username, setUsername] = useState('');
@@ -157,7 +159,7 @@ const Admin = () => {
           {loginError && <div className="adm-error">{loginError}</div>}
           <form onSubmit={handleLogin}>
             <input type="text" placeholder="Utilizador" value={username} onChange={e => setUsername(e.target.value)} required autoComplete="username" />
-            <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
+            <input type="password" placeholder="Palavra-passe" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
             <button type="submit">ENTRAR</button>
           </form>
         </div>

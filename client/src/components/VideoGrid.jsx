@@ -159,7 +159,7 @@ const VideoGrid = ({
                   </span>
                 </>
               ) : status === 'disconnected' ? (
-                'O estranho saiu. Clica NEXT para continuar.'
+                'A outra pessoa saiu. Carrega em Próximo para continuar.'
               ) : (
                 'Conectando vídeo...'
               )}
@@ -187,7 +187,7 @@ const VideoGrid = ({
                   className="cam-off-flag"
                 />
               )}
-              <span>STRANGER</span>
+              <span>Desconhecido</span>
             </div>
             <div className="cam-off-status">
               <span className="material-icons">videocam_off</span>
@@ -268,8 +268,8 @@ const VideoGrid = ({
               </>
             )}
           </div>
-          <div className="label-stranger">STRANGER</div>
-          <div className="label-you">YOU</div>
+          <div className="label-stranger">DESCONHECIDO</div>
+          <div className="label-you">TU</div>
         </>
       )}
     </div>
