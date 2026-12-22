@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { socket } from '../socket';
 import BanScreen from '../components/BanScreen';
 import LoginScreen from '../components/LoginScreen';
@@ -202,6 +202,9 @@ const Landing = () => {
         {user ? (
           <div className="auth-link">
             <span className="auth-hello">Olá, {user.displayName || user.username}</span>
+            {user.role === 'admin' && (
+              <Link className="auth-admin" to="/admin">Painel admin</Link>
+            )}
             <button
               className="auth-signout"
               onClick={() => {

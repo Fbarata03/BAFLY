@@ -569,3 +569,18 @@
   .console { padding: var(--space-4); gap: var(--space-3); }
   .console-filters { flex-direction: row; }
 }
+
+.auth-admin {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-admin:hover { background: var(--accent-hover); }
