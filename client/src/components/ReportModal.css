@@ -74,7 +74,7 @@
   font-size: 0.85rem;
   cursor: pointer;
   text-align: left;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font);
 }
 
 .reason-btn.active {
@@ -121,7 +121,7 @@ textarea:focus {
   padding: 12px 25px;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font);
 }
 
 .submit-btn:disabled {

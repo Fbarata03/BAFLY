@@ -1,7 +1,7 @@
 /* Design tokens live in App.css (:root). This file only consumes them. */
 
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -11,23 +11,6 @@
   100% { transform: translateY(0px); }
 }
 
-@keyframes letter-pop {
-  0% {
-    opacity: 0;
-    transform: translateY(22px) scale(0.85);
-    filter: blur(5px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-3px) scale(1.04);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
 
 /* ── ECRÃ PRINCIPAL (utilizador autenticado) ── */
 
@@ -79,7 +62,7 @@
   height: min(520px, 66vw);
   margin-left: min(-260px, -33vw);
   top: 48%;
-  background: radial-gradient(circle, rgba(124, 92, 255, 0.26), transparent 66%);
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.26), transparent 66%);
   animation: glow-drift-b 24s ease-in-out infinite alternate;
 }
 
@@ -115,7 +98,7 @@
   align-items: center;
   padding: 24px 40px;
   z-index: 10;
-  animation: fade-in-up 0.8s ease-out;
+  animation: fade-in-up var(--dur) var(--ease-out);
 }
 
 .logo {
@@ -173,7 +156,7 @@
   flex-direction: column;
   align-items: center;
   gap: 30px;
-  animation: fade-in-up 1s ease-out;
+  animation: fade-in-up var(--dur) var(--ease-out);
   max-width: 640px;
   width: 100%;
 }
@@ -187,11 +170,12 @@
 }
 
 .tagline {
-  font-size: clamp(1.25rem, 5vw, 3.05rem);
+  font-size: var(--fs-display);
   font-weight: 800;
   margin: 0;
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -201,28 +185,10 @@
 
 .tagline-line {
   display: block;
-  white-space: nowrap;
 }
 
-.tagline-line .letter-span {
-  background: linear-gradient(to bottom, #ffffff 20%, #a8a8a8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.tagline-accent { color: var(--accent); }
 
-.tagline-line:nth-child(3) .letter-span {
-  background: linear-gradient(to bottom, #d8d8d8, #7c7c7c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.letter-span {
-  display: inline-block;
-  opacity: 0;
-  animation: letter-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
 
 .catchline {
   margin: 0;
@@ -230,7 +196,7 @@
   font-weight: 500;
   letter-spacing: 0.2px;
   color: var(--text-muted);
-  animation: fade-in-up 0.9s 1.4s ease-out both;
+  animation: fade-in-up var(--dur) 80ms var(--ease-out) both;
 }
 
 /* ── Matchmaking console ── */
@@ -447,7 +413,7 @@
 
 .start-btn:active { transform: translateY(0); }
 
-.start-icon { font-size: 0.8em; }
+.start-icon { width: 18px; height: 18px; flex-shrink: 0; }
 
 .features {
   font-size: 0.74rem;
@@ -561,7 +527,7 @@
   }
 
   .tagline {
-    font-size: clamp(1.2rem, 4.5vw, 1.7rem);
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
     gap: 0;
   }
 
@@ -801,7 +767,7 @@
   gap: 12px;
   transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
   letter-spacing: 0.2px;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font);
 }
 
 .nl-btn:active { transform: scale(0.98) !important; }
@@ -1047,4 +1013,104 @@
   border: none;
   padding: 0;
   font: inherit;
+}
+
+
+/* ══════════════════════════════════════════
+   SISTEMA DE DESIGN (fase 4): toque, contraste, tipo
+══════════════════════════════════════════ */
+
+/* Áreas de toque de pelo menos 44px */
+.country-trigger,
+.filter-group select { min-height: var(--touch); }
+.country-option { min-height: var(--touch); }
+.auth-signout { min-height: var(--touch); padding: 0 var(--space-4); }
+.start-btn { min-height: 56px; color: var(--on-accent); background: var(--accent); }
+.start-btn:hover { background: var(--accent-hover); filter: none; }
+.start-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.filter-group label { color: var(--text-muted); }
+.features { color: var(--text-muted); }
+.features span:not(:last-child)::after { color: var(--text-muted); }
+
+/* ── Login (nl-*) ── */
+.nl-root { background: var(--bg); }
+
+/* Flash branco intermitente removido (risco para fotossensibilidade) e grão estático (sem repaint a cada 100 ms) */
+.nl-overlay::before { content: none; }
+.nl-root::after { animation: none; }
+
+.nl-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin-bottom: var(--space-3);
+}
+
+.nl-title-accent { color: var(--accent); }
+
+.nl-sub {
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+
+.nl-btn {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  min-height: 52px;
+  letter-spacing: -0.01em;
+}
+
+.nl-btn-criar {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.nl-footer { color: rgba(255, 255, 255, 0.72); }
+.nl-legal { color: rgba(255, 255, 255, 0.45); }
+
+.nl-legal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-1);
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .nl-card  { max-width: 380px; padding: 0 var(--space-4); }
+  .nl-logo  { font-size: 2.4rem; margin-bottom: var(--space-3); }
+  .nl-title { font-size: 2.25rem; }
+  .nl-sub   { font-size: 0.95rem; margin-bottom: var(--space-4); }
+  .nl-btn   { font-size: var(--fs-md); padding: 0 var(--space-4); min-height: 52px; border-radius: var(--radius); }
+  .nl-footer { font-size: var(--fs-xs); }
+  .nl-legal  { font-size: var(--fs-xs); }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .nl-title { font-size: 1.6rem; margin-bottom: var(--space-1); }
+  .nl-sub   { margin-bottom: var(--space-2); }
+  .nl-btn   { min-height: var(--touch); }
+}
+
+.nl-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-4);
+  row-gap: 0;
+}
+
+/* 18+ neutro: o vermelho fica reservado para terminar e denunciar */
+.nl-age {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
 }

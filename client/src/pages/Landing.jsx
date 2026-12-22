@@ -41,27 +41,13 @@ const MIN_VISIBLE_ONLINE = 20;
 const TAGLINE_LINES = ['Conhece alguém novo.', 'Agora.'];
 const CATCHLINE = 'Escolhe o país, liga a câmara e começa a falar.';
 
-const LETTER_STAGGER = 0.038;
-const LINE_START_STAGGER = 0.32;
-
-const AnimatedTagline = ({ lines }) => (
+const Tagline = ({ lines }) => (
   <h1 className="tagline">
-    {lines.map((line, lineIdx) => {
-      const lineBaseDelay = 0.1 + lineIdx * LINE_START_STAGGER;
-      return (
-        <span key={`${line}-${lineIdx}`} className="tagline-line">
-          {line.split('').map((char, charIdx) => (
-            <span
-              key={charIdx}
-              className="letter-span"
-              style={{ animationDelay: `${lineBaseDelay + charIdx * LETTER_STAGGER}s` }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
-        </span>
-      );
-    })}
+    {lines.map((line, i) => (
+      <span key={line} className={i === lines.length - 1 ? 'tagline-line tagline-accent' : 'tagline-line'}>
+        {line}
+      </span>
+    ))}
   </h1>
 );
 
@@ -206,8 +192,10 @@ const Landing = () => {
             <span className="nl-logo-fly">FLY</span>
           </div>
 
-          <h1 className="nl-title nl-in" style={{ '--i': 1 }}>Bem-vindo ao BAFLY</h1>
-          <p className="nl-sub nl-in" style={{ '--i': 1 }}>Conhece alguém novo. Agora.</p>
+          <h1 className="nl-title nl-in" style={{ '--i': 1 }}>
+            Conhece alguém novo. <span className="nl-title-accent">Agora.</span>
+          </h1>
+          <p className="nl-sub nl-in" style={{ '--i': 1 }}>{CATCHLINE}</p>
 
           {onlineCount >= MIN_VISIBLE_ONLINE && (
             <div className="nl-online nl-in" style={{ '--i': 2 }}>
@@ -257,9 +245,7 @@ const Landing = () => {
           </div>
           <div className="nl-legal nl-in" style={{ '--i': 6 }}>
             <Link className="nl-legal-link" to="/termos">Termos de Serviço</Link>
-            {' | '}
             <Link className="nl-legal-link" to="/privacidade">Privacidade</Link>
-            {' | '}
             <button type="button" className="nl-legal-link nl-legal-btn" onClick={openPrivacySettings}>
               Definições de privacidade
             </button>
@@ -302,7 +288,7 @@ const Landing = () => {
 
       <main className="landing-main">
         <div className="landing-hero">
-          <AnimatedTagline lines={TAGLINE_LINES} />
+          <Tagline lines={TAGLINE_LINES} />
           <p className="catchline">{CATCHLINE}</p>
         </div>
 
@@ -404,7 +390,7 @@ const Landing = () => {
           </div>
 
           <button className="start-btn" onClick={handleStart}>
-            <span className="start-icon">▶</span> Começar agora
+            <svg className="start-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg> Começar agora
           </button>
         </div>
 

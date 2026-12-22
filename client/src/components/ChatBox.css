@@ -255,7 +255,7 @@
 
 .msg-bubble.me {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   margin-left: auto;
   border-bottom-right-radius: 2px;
 }

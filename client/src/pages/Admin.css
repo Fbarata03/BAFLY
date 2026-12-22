@@ -270,7 +270,7 @@
 .adm-stat-card.yellow { border-left-color: var(--adm-yellow); }
 
 .adm-stat-label { font-size: 0.72rem; color: var(--adm-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.adm-stat-val { font-size: 2rem; font-weight: 800; font-family: 'Space Mono', monospace; line-height: 1; }
+.adm-stat-val { font-size: 2rem; font-weight: 800; font-family: var(--font); line-height: 1; }
 
 /* ─── Chart ─── */
 .adm-card h3 { margin: 0 0 20px; font-size: 0.9rem; color: var(--adm-muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -314,7 +314,7 @@
   align-items: center;
 }
 
-.adm-report-id { font-size: 0.75rem; color: var(--adm-muted); font-family: 'Space Mono', monospace; }
+.adm-report-id { font-size: 0.75rem; color: var(--adm-muted); font-family: var(--font); }
 .adm-report-date { font-size: 0.72rem; color: var(--adm-muted); }
 
 .adm-report-row {
