@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { socket } from '../socket';
 import BanScreen from '../components/BanScreen';
 import LoginScreen from '../components/LoginScreen';
+import CallPreview from '../components/CallPreview';
 import usePageMeta from '../usePageMeta';
 import './Landing.css';
 
@@ -222,6 +223,7 @@ const Landing = () => {
 
       <main className="landing-main">
         <div className="landing-hero">
+          <CallPreview className="landing-call" />
           <Tagline lines={TAGLINE_LINES} />
           <p className="catchline">{CATCHLINE}</p>
         </div>

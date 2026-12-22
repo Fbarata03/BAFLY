@@ -552,3 +552,20 @@
 .features { color: var(--text-muted); }
 .features span:not(:last-child)::after { color: var(--text-muted); }
 
+
+
+/* ── Ecrã principal: pessoas em cima, tudo justo no telemóvel ── */
+.landing-call { width: min(100%, 320px); margin-bottom: var(--space-2); }
+
+.catchline { text-wrap: balance; }
+
+@media (max-width: 600px) {
+  .landing-page { justify-content: center; }
+  .landing-main { padding-top: 56px; gap: var(--space-5); }
+  .landing-hero { gap: var(--space-2); }
+  .landing-call { width: 100%; margin-bottom: var(--space-2); }
+  .tagline { font-size: 2rem; }
+  .catchline { font-size: 0.95rem; }
+  .console { padding: var(--space-4); gap: var(--space-3); }
+  .console-filters { flex-direction: row; }
+}

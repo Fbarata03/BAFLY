@@ -1,0 +1,138 @@
+.cp {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0 auto;
+  animation: cp-float 6s ease-in-out infinite;
+}
+
+@keyframes cp-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.cp-main {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background-size: auto 150%;
+  background-position: 96% 38%; /* a pessoa da direita */
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(4, 20, 12, 0.85);
+  overflow: hidden;
+}
+
+.cp-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 30%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.cp-live,
+.cp-name {
+  position: absolute;
+  z-index: 1;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.cp-live {
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.cp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: cp-live 1.8s infinite;
+}
+
+@keyframes cp-live {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(0, 255, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+}
+
+.cp-name {
+  left: 12px;
+  bottom: 46px;
+  font-size: 0.8rem;
+}
+
+.cp-pip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 27%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background-size: auto 140%;
+  background-position: 14% 32%; /* a pessoa da esquerda */
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cp-pip span {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.cp-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 10, 11, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cp-btn svg { width: 15px; height: 15px; }
+.cp-next { background: var(--accent); color: var(--on-accent); padding: 0 10px; }
+.cp-end { background: var(--danger); }
+
+/* Telemóvel: mais larga e baixa, para caber no primeiro ecrã */
+@media (max-width: 600px) {
+  .cp { width: 100%; }
+  .cp-main { aspect-ratio: 16 / 9; background-size: auto 175%; background-position: 97% 36%; }
+  .cp-pip { width: 22%; top: 10px; right: 10px; background-size: auto 150%; }
+  .cp-name { bottom: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp,
+  .cp-dot { animation: none; }
+}
