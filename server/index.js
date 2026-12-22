@@ -41,6 +41,7 @@ const ALLOWED_ORIGINS = [
   'https://www.bafly.net',
   'https://fbarata03.github.io',
   'https://api.bafly.online',
+  'https://bafly-site.fbnex.com',
 ].filter(Boolean);
 
 const app = express();
