@@ -595,3 +595,30 @@
 @media (max-width: 600px) {
   .ls-root { align-items: center; }
 }
+
+/* Entrada com utilizador: botão bem visível, ao nível do Google/Facebook */
+.ls-alt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.ls-alt-btn:hover { background: var(--accent); color: var(--on-accent); }
+.ls-alt-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .ls-alt-btn { min-height: 56px; }
+}

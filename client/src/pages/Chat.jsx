@@ -30,6 +30,31 @@ const API_URL =
     ? ""
     : import.meta.env.VITE_API_URL || PROD_BACKEND;
 
+// Explica em português, e com o passo seguinte, porque é que a câmara não ligou.
+const cameraErrorMessage = (err) => {
+  switch (err?.name) {
+    case "NotAllowedError":
+    case "SecurityError":
+      return "Não foi dada permissão para usar a câmara.\n\n"
+        + "1. Clica no cadeado ao lado do endereço (bafly.online) e permite Câmara e Microfone.\n"
+        + "2. No Windows: Definições > Privacidade e segurança > Câmara, e ativa o acesso para o navegador.\n"
+        + "3. Recarrega a página.";
+    case "NotFoundError":
+    case "DevicesNotFoundError":
+      return "Não encontrámos nenhuma câmara neste computador. Liga uma webcam e tenta outra vez.";
+    case "NotReadableError":
+    case "TrackStartError":
+    case "AbortError":
+      return "A câmara está a ser usada por outra app (Zoom, Teams, Skype, Câmara do Windows...). "
+        + "Fecha essa app e tenta outra vez.";
+    case "OverconstrainedError":
+      return "A tua câmara não suporta as definições pedidas. Tenta outra vez ou usa outra câmara.";
+    default:
+      return "Não foi possível ligar a câmara (" + (err?.name || "erro desconhecido") + "). "
+        + "Recarrega a página e tenta outra vez.";
+  }
+};
+
 const Chat = () => {
   usePageMeta({
     title: 'Chamada de vídeo | BAFLY',
@@ -520,9 +545,17 @@ const Chat = () => {
         try {
           stream = await navigator.mediaDevices.getUserMedia(constraints);
         } catch (innerErr) {
+          // Sem permissão não vale a pena insistir: as outras tentativas falham igual
+          if (innerErr?.name === "NotAllowedError" || innerErr?.name === "SecurityError") throw innerErr;
           console.warn("Preferred constraints failed, trying generic:", innerErr);
-          // Fallback: try generic video/audio without specific device or facingMode
-          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          } catch (genericErr) {
+            if (genericErr?.name === "NotAllowedError" || genericErr?.name === "SecurityError") throw genericErr;
+            // Muitos PCs de secretária não têm microfone: entra só com a câmara
+            console.warn("Video+audio failed, trying video only:", genericErr);
+            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          }
         }
 
         localStreamRef.current = stream;
@@ -546,7 +579,7 @@ const Chat = () => {
         emitJoinQueue();
       } catch (err) {
         console.error("Media error:", err);
-        alert("Erro ao aceder à câmara: " + err.message);
+        alert(cameraErrorMessage(err));
         navigate("/");
       }
     };

@@ -44,9 +44,12 @@ const LoginScreen = ({ apiUrl, onlineCount, minVisibleOnline }) => {
             </button>
           </div>
 
-          <p className="ls-alt ls-in" style={{ '--i': 3 }}>
-            <Link to="/auth">Entrar com utilizador e palavra-passe</Link>
-          </p>
+          <Link className="ls-alt-btn ls-in" style={{ '--i': 3 }} to="/auth">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="ls-social-icon">
+              <path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1c0-2.76-3.58-5-8-5z" />
+            </svg>
+            Entrar com utilizador e palavra-passe
+          </Link>
 
           <p className="ls-m-signup">
             Ainda não tens conta? <Link to="/auth?mode=register">Criar conta grátis</Link>
