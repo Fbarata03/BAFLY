@@ -1,0 +1,397 @@
+/* Ecrã de entrada. Consome os tokens de App.css. */
+
+.ls-root {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Foto a ocupar tudo; as duas pessoas ficam visíveis nos lados */
+.ls-photo {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform-origin: center;
+  animation: ls-drift 24s ease-in-out infinite alternate;
+}
+
+/* Escurece o centro (onde está o conteúdo) e deixa as caras respirar nos lados */
+.ls-shade {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(10, 10, 11, 0.25) 0%,
+      rgba(10, 10, 11, 0.55) 22%,
+      rgba(10, 10, 11, 0.92) 38%,
+      rgba(10, 10, 11, 0.94) 50%,
+      rgba(10, 10, 11, 0.92) 62%,
+      rgba(10, 10, 11, 0.55) 78%,
+      rgba(10, 10, 11, 0.25) 100%),
+    linear-gradient(180deg, rgba(10, 10, 11, 0) 60%, rgba(10, 10, 11, 0.85) 100%);
+}
+
+@keyframes ls-drift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+.ls-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-4) var(--space-5);
+}
+
+/* ── Cabeçalho ── */
+.ls-hero { text-align: center; }
+
+.ls-logo {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: var(--space-4);
+}
+
+.ls-logo-ba {
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(0, 255, 136, 0.45);
+}
+
+.ls-title {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2.25rem, 5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.ls-accent { color: var(--accent); }
+
+.ls-sub {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.ls-online {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── Cartão ── */
+.ls-card {
+  padding: var(--space-5);
+  border-radius: 20px;
+  background: rgba(19, 19, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.ls-card-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ls-social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.ls-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.ls-social-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ls-social-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+.ls-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-4);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.ls-divider::before,
+.ls-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Formulário ── */
+.ls-form { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.ls-field { display: flex; flex-direction: column; gap: 6px; }
+
+.ls-field label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ls-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 10, 11, 0.8);
+  color: var(--text);
+  font-size: var(--fs-md); /* 16px: o iOS não faz zoom ao focar */
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.ls-field input:hover { border-color: rgba(255, 255, 255, 0.26); }
+
+.ls-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.ls-field input[aria-invalid="true"] { border-color: #ff8a80; }
+
+.ls-pass { position: relative; }
+.ls-pass input { padding-right: 100px; }
+
+.ls-pass-toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  height: 44px;
+  min-width: 92px;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.ls-pass-toggle:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+.ls-error {
+  margin: -6px 0 0;
+  color: #ff8a80; /* 6.9:1 sobre o cartão */
+  font-size: var(--fs-sm);
+}
+
+.ls-error:empty { display: none; }
+
+.ls-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  box-shadow: var(--shadow-glow);
+  transition: background var(--dur-fast), transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.ls-submit:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 14px 36px rgba(0, 255, 136, 0.3); }
+.ls-submit:active { transform: translateY(0); }
+.ls-submit:disabled { opacity: 0.75; cursor: wait; transform: none; }
+.ls-submit:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.ls-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(4, 20, 12, 0.3);
+  border-top-color: var(--on-accent);
+  animation: ls-spin 0.7s linear infinite;
+}
+
+@keyframes ls-spin { to { transform: rotate(360deg); } }
+
+.ls-signup {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.ls-signup a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-1);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ls-signup a:hover { text-decoration: underline; }
+
+/* ── Rodapé ── */
+.ls-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--fs-xs);
+}
+
+.ls-age {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ls-age-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.ls-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-4);
+}
+
+.ls-legal a,
+.ls-legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-1);
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+}
+
+.ls-legal a:hover,
+.ls-legal button:hover { color: var(--text); text-decoration: underline; }
+
+.ls-root a:focus-visible,
+.ls-root button:focus-visible,
+.ls-root input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Entrada: um movimento curto, em sequência ── */
+@keyframes ls-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.ls-in {
+  animation: ls-enter 360ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.ls-logo-ba { animation: ls-glow 1.2s 0.2s ease-out backwards; }
+
+@keyframes ls-glow {
+  from { text-shadow: 0 0 0 rgba(0, 255, 136, 0); }
+  50%  { text-shadow: 0 0 40px rgba(0, 255, 136, 0.9); }
+  to   { text-shadow: 0 0 24px rgba(0, 255, 136, 0.45); }
+}
+
+/* ── Telemóvel: foto em cima, conteúdo a seguir ── */
+@media (max-width: 600px) {
+  .ls-photo {
+    bottom: auto;
+    height: 46dvh;
+    background-position: center 30%;
+  }
+
+  .ls-shade {
+    background: linear-gradient(180deg,
+      rgba(10, 10, 11, 0.35) 0%,
+      rgba(10, 10, 11, 0.75) 30dvh,
+      var(--bg) 46dvh);
+  }
+
+  .ls-main {
+    justify-content: flex-start;
+    gap: var(--space-4);
+    padding-top: max(18dvh, var(--space-7));
+  }
+
+  .ls-title { font-size: 2.25rem; }
+  .ls-card { padding: var(--space-5) var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-photo,
+  .ls-in,
+  .ls-logo-ba,
+  .ls-spinner { animation: none; }
+}
