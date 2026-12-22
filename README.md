@@ -72,10 +72,10 @@ ADMIN_USERNAME      = Fbarata03
 ADMIN_PASSWORD      = (password do painel admin)
 GOOGLE_CLIENT_ID    = (OAuth Google)
 GOOGLE_CLIENT_SECRET= (OAuth Google)
-GOOGLE_REDIRECT_URI = https://bafly-ej4m.onrender.com/api/auth/google/callback
+GOOGLE_REDIRECT_URI = https://api.bafly.online/api/auth/google/callback
 FACEBOOK_APP_ID     = (OAuth Facebook)
 FACEBOOK_APP_SECRET = (OAuth Facebook)
-FACEBOOK_REDIRECT_URI = https://bafly-ej4m.onrender.com/api/auth/facebook/callback
+FACEBOOK_REDIRECT_URI = https://api.bafly.online/api/auth/facebook/callback
 CLIENT_BASE_URL     = https://bafly.online
 ```
 

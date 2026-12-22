@@ -23,7 +23,7 @@ const ICE_SERVERS = {
   ],
 };
 
-const PROD_BACKEND = "https://bafly-ej4m.onrender.com";
+const PROD_BACKEND = "https://api.bafly.online";
 const API_URL =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? ""

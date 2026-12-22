@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { socket } from '../socket';
 import './ReportModal.css';
 
-const PROD_BACKEND = "https://bafly-ej4m.onrender.com";
+const PROD_BACKEND = "https://api.bafly.online";
 const API_URL =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? ""
