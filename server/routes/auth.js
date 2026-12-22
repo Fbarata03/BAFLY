@@ -14,6 +14,16 @@ const base64UrlToBuffer = (s) => {
 const base64UrlToString = (s) => base64UrlToBuffer(s).toString('utf8');
 
 const getClientBaseUrl = () => process.env.CLIENT_BASE_URL || 'http://localhost:5173';
+
+// ADMIN_EMAILS: comma-separated list of Google accounts that get the admin role.
+const isAdminEmail = (email) => {
+  if (!email) return false;
+  const list = String(process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return list.includes(String(email).trim().toLowerCase());
+};
 const oauthStateStore = new Map();
 
 const pruneOAuthStateStore = () => {
@@ -253,7 +263,13 @@ router.get('/google/callback', async (req, res) => {
     const displayName = payload.name ? String(payload.name) : null;
 
     const user = await upsertOAuthUser({ provider: 'google', providerId, email, displayName });
-    const token = jwt.sign({ userId: user.id, username: user.username, role: 'user' }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    const emailVerified = payload.email_verified === true || payload.email_verified === 'true';
+    const role = emailVerified && isAdminEmail(email) ? 'admin' : 'user';
+    const token = jwt.sign(
+      { userId: user.id, username: user.username, role },
+      process.env.JWT_SECRET,
+      { expiresIn: role === 'admin' ? '24h' : '7d' },
+    );
 
     return res.redirect(`${getClientBaseUrl()}/auth?token=${encodeURIComponent(token)}`);
   } catch (e) {
@@ -360,7 +376,7 @@ router.get('/me', async (req, res) => {
     const r = await db.query('SELECT id, username, display_name, provider, email FROM users WHERE id = $1 LIMIT 1', [payload.userId]);
     if (!r.rows.length) return res.status(404).json({ error: 'Not found' });
     const u = r.rows[0];
-    return res.json({ user: { id: u.id, username: u.username, displayName: u.display_name, provider: u.provider, email: u.email, role: 'user' } });
+    return res.json({ user: { id: u.id, username: u.username, displayName: u.display_name, provider: u.provider, email: u.email, role: payload.role === 'admin' ? 'admin' : 'user' } });
   } catch (e) {
     return res.status(401).json({ error: 'Unauthorized' });
   }

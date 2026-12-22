@@ -44,7 +44,9 @@ const Auth = () => {
           localStorage.setItem('auth_user', JSON.stringify(data.user));
         }
       } catch {}
-      navigate('/');
+      const next = sessionStorage.getItem('bafly_next');
+      sessionStorage.removeItem('bafly_next');
+      navigate(next === '/admin' ? '/admin' : '/');
     })();
   }, [location.search, navigate, params]);
 
