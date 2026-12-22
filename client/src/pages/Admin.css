@@ -97,6 +97,21 @@
 }
 .adm-login-card button[type="submit"]:hover { opacity: 0.88; }
 
+.adm-login-card .adm-google {
+  margin-top: 12px;
+  width: 100%;
+  background: transparent;
+  color: var(--adm-text);
+  border: 1px solid var(--adm-border);
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.adm-login-card .adm-google:hover { border-color: var(--adm-green); }
+
 /* ─── App shell ─── */
 .adm-root {
   min-height: 100dvh;

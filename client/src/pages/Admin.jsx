@@ -48,6 +48,27 @@ const Admin = () => {
 
   const logout = () => { localStorage.removeItem('admin_token'); setIsLoggedIn(false); };
 
+  // A Google session whose email is in ADMIN_EMAILS carries role=admin; reuse it.
+  useEffect(() => {
+    if (isLoggedIn) return;
+    const token = localStorage.getItem('auth_token');
+    if (!token) return;
+    fetch(`${API_URL}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.user?.role === 'admin') {
+          localStorage.setItem('admin_token', token);
+          setIsLoggedIn(true);
+        }
+      })
+      .catch(() => {});
+  }, [isLoggedIn]);
+
+  const loginWithGoogle = () => {
+    sessionStorage.setItem('bafly_next', '/admin');
+    window.location.href = `${API_URL}/api/auth/google/start`;
+  };
+
   const checkAuth = (res) => { if (res.status === 401 || res.status === 403) { logout(); return false; } return true; };
 
   const fetchDashboard = useCallback(async () => {
@@ -160,6 +181,7 @@ const Admin = () => {
             <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
             <button type="submit">ENTRAR</button>
           </form>
+          <button type="button" className="adm-google" onClick={loginWithGoogle}>Entrar com Google</button>
         </div>
       </div>
     );
