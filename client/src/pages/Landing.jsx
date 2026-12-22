@@ -185,7 +185,6 @@ const Landing = () => {
         apiUrl={API_URL}
         onlineCount={onlineCount}
         minVisibleOnline={MIN_VISIBLE_ONLINE}
-        onLoggedIn={(u) => { if (u) setUser(u); setSimple(false); }}
       />
     );
   }

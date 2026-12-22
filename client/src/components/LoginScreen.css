@@ -202,7 +202,7 @@
 
 .ls-social {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-3);
 }
 
@@ -462,9 +462,6 @@
   .ls-footer { order: 3; }
 }
 
-@media (max-width: 380px) {
-  .ls-social { grid-template-columns: 1fr; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .ls-card,
@@ -566,4 +563,35 @@
   }
 
   .ls-footer { padding-top: 0; }
+}
+
+/* ── Só login social: botões grandes, um por baixo do outro ── */
+.ls-social-btn { min-height: 60px; font-size: var(--fs-lg); }
+
+.ls-alt {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+}
+
+.ls-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ls-alt a:hover { color: var(--text); }
+
+@media (max-width: 600px) {
+  .ls-title { display: none; }
+  .ls-form-side { padding-top: var(--space-3); }
+  .ls-social-btn { min-height: 56px; font-size: var(--fs-md); }
+}
+
+@media (max-width: 600px) {
+  .ls-root { align-items: center; }
 }

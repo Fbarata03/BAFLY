@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { openPrivacySettings } from '../consent';
 import CallPreview from './CallPreview';
@@ -20,47 +20,7 @@ const GoogleIcon = () => (
   </svg>
 );
 
-const LoginScreen = ({ apiUrl, onlineCount, minVisibleOnline, onLoggedIn }) => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPass, setShowPass] = useState(false);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    if (!username.trim() || !password) {
-      setError('Escreve o teu utilizador e a palavra-passe.');
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await fetch(`${apiUrl}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username.trim(), password }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.token) {
-        setError(res.status === 401
-          ? 'Utilizador ou palavra-passe errados.'
-          : 'Não foi possível entrar. Tenta outra vez.');
-        return;
-      }
-      localStorage.setItem('auth_token', data.token);
-      if (data.user) localStorage.setItem('auth_user', JSON.stringify(data.user));
-      setPassword('');
-      onLoggedIn(data.user || null);
-    } catch {
-      setError('Sem ligação ao servidor. Verifica a internet e tenta outra vez.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const errorProps = error ? { 'aria-invalid': true, 'aria-describedby': 'ls-error' } : {};
-
+const LoginScreen = ({ apiUrl, onlineCount, minVisibleOnline }) => {
   return (
     <div className="ls-root">
       <div className="ls-glow" aria-hidden="true" />
@@ -73,66 +33,20 @@ const LoginScreen = ({ apiUrl, onlineCount, minVisibleOnline, onLoggedIn }) => {
           </div>
 
           <h1 id="ls-title" className="ls-title ls-in" style={{ '--i': 1 }}>Entrar</h1>
-          <p className="ls-sub ls-in" style={{ '--i': 1 }}>Bem-vindo de volta ao BAFLY.</p>
-
-          <form className="ls-form ls-in" style={{ '--i': 2 }} onSubmit={handleSubmit} noValidate>
-            <div className="ls-field">
-              <label htmlFor="ls-user">Utilizador</label>
-              <input
-                id="ls-user"
-                type="text"
-                name="username"
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck="false"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                {...errorProps}
-              />
-            </div>
-
-            <div className="ls-field">
-              <label htmlFor="ls-pass">Palavra-passe</label>
-              <div className="ls-pass">
-                <input
-                  id="ls-pass"
-                  type={showPass ? 'text' : 'password'}
-                  name="password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  {...errorProps}
-                />
-                <button
-                  type="button"
-                  className="ls-pass-toggle"
-                  onClick={() => setShowPass((v) => !v)}
-                  aria-pressed={showPass}
-                  aria-label={showPass ? 'Esconder palavra-passe' : 'Mostrar palavra-passe'}
-                >
-                  {showPass ? 'Esconder' : 'Mostrar'}
-                </button>
-              </div>
-            </div>
-
-            <p id="ls-error" className="ls-error" role="alert">{error}</p>
-
-            <button type="submit" className="ls-submit" disabled={loading}>
-              {loading ? <span className="ls-spinner" aria-hidden="true" /> : null}
-              {loading ? 'A entrar…' : 'Entrar'}
-            </button>
-          </form>
-
-          <div className="ls-divider ls-in" style={{ '--i': 3 }} aria-hidden="true"><span>Ou continua com</span></div>
+          <p className="ls-sub ls-in" style={{ '--i': 1 }}>Entra num segundo com a tua conta Google ou Facebook.</p>
 
           <div className="ls-social ls-in" style={{ '--i': 3 }}>
             <button type="button" className="ls-social-btn" onClick={() => { window.location.href = `${apiUrl}/api/auth/google/start`; }}>
-              <GoogleIcon /> Google
+              <GoogleIcon /> Continuar com Google
             </button>
             <button type="button" className="ls-social-btn" onClick={() => { window.location.href = `${apiUrl}/api/auth/facebook/start`; }}>
-              <FacebookIcon /> Facebook
+              <FacebookIcon /> Continuar com Facebook
             </button>
           </div>
+
+          <p className="ls-alt ls-in" style={{ '--i': 3 }}>
+            <Link to="/auth">Entrar com utilizador e palavra-passe</Link>
+          </p>
 
           <p className="ls-m-signup">
             Ainda não tens conta? <Link to="/auth?mode=register">Criar conta grátis</Link>
