@@ -71,6 +71,11 @@ const Landing = () => {
   const countryTouchedRef = useRef(false);
   const [simple, setSimple] = useState(!localStorage.getItem('auth_token') && !localStorage.getItem('auth_user'));
   const [banInfo, setBanInfo] = useState(null);
+  const [loginUser, setLoginUser] = useState('');
+  const [loginPass, setLoginPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
+  const [loginError, setLoginError] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
 
   useEffect(() => {
     socket.on('online_count', (count) => setOnlineCount(count));
@@ -156,6 +161,41 @@ const Landing = () => {
     return () => document.removeEventListener('mousedown', onDown);
   }, []);
 
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    if (!loginUser.trim() || !loginPass) {
+      setLoginError('Escreve o teu utilizador e a palavra-passe.');
+      return;
+    }
+    setLoginLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: loginUser.trim(), password: loginPass }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.token) {
+        setLoginError(res.status === 401
+          ? 'Utilizador ou palavra-passe errados.'
+          : 'Não foi possível entrar. Tenta outra vez.');
+        return;
+      }
+      localStorage.setItem('auth_token', data.token);
+      if (data.user) {
+        localStorage.setItem('auth_user', JSON.stringify(data.user));
+        setUser(data.user);
+      }
+      setLoginPass('');
+      setSimple(false);
+    } catch {
+      setLoginError('Sem ligação ao servidor. Verifica a internet e tenta outra vez.');
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
   const handleStart = async () => {
     try {
       if (simple) {
@@ -230,20 +270,66 @@ const Landing = () => {
               Continuar com Google
             </button>
 
-            <button
-              className="nl-btn nl-btn-criar nl-in"
-              style={{ '--i': 5 }}
-              onClick={() => navigate('/auth?mode=register')}
-            >
-              Criar conta
-            </button>
           </div>
 
-          <div className="nl-footer nl-in" style={{ '--i': 6 }}>
+          <div className="nl-divider nl-in" style={{ '--i': 5 }} aria-hidden="true"><span>ou</span></div>
+
+          <form className="nl-form nl-in" style={{ '--i': 5 }} onSubmit={handleLogin} noValidate>
+            <label className="nl-label" htmlFor="nl-user">Utilizador</label>
+            <input
+              id="nl-user"
+              className="nl-input"
+              type="text"
+              name="username"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck="false"
+              value={loginUser}
+              onChange={(e) => setLoginUser(e.target.value)}
+              aria-invalid={Boolean(loginError)}
+              aria-describedby={loginError ? 'nl-login-error' : undefined}
+            />
+
+            <label className="nl-label" htmlFor="nl-pass">Palavra-passe</label>
+            <div className="nl-pass-wrap">
+              <input
+                id="nl-pass"
+                className="nl-input"
+                type={showPass ? 'text' : 'password'}
+                name="password"
+                autoComplete="current-password"
+                value={loginPass}
+                onChange={(e) => setLoginPass(e.target.value)}
+                aria-invalid={Boolean(loginError)}
+                aria-describedby={loginError ? 'nl-login-error' : undefined}
+              />
+              <button
+                type="button"
+                className="nl-pass-toggle"
+                onClick={() => setShowPass((v) => !v)}
+                aria-pressed={showPass}
+                aria-label={showPass ? 'Esconder palavra-passe' : 'Mostrar palavra-passe'}
+              >
+                {showPass ? 'Esconder' : 'Mostrar'}
+              </button>
+            </div>
+
+            <p id="nl-login-error" className="nl-error" role="alert" aria-live="polite">{loginError}</p>
+
+            <button type="submit" className="nl-btn nl-btn-entrar" disabled={loginLoading}>
+              {loginLoading ? 'A entrar…' : 'Entrar'}
+            </button>
+          </form>
+
+          <p className="nl-signup nl-in" style={{ '--i': 6 }}>
+            Ainda não tens conta? <Link className="nl-signup-link" to="/auth?mode=register">Criar conta</Link>
+          </p>
+
+          <div className="nl-footer nl-in" style={{ '--i': 7 }}>
             <span className="nl-age" aria-hidden="true">18+</span>
             <span>Grátis · Só para maiores de 18 anos</span>
           </div>
-          <div className="nl-legal nl-in" style={{ '--i': 6 }}>
+          <div className="nl-legal nl-in" style={{ '--i': 7 }}>
             <Link className="nl-legal-link" to="/termos">Termos de Serviço</Link>
             <Link className="nl-legal-link" to="/privacidade">Privacidade</Link>
             <button type="button" className="nl-legal-link nl-legal-btn" onClick={openPrivacySettings}>

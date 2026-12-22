@@ -1114,3 +1114,147 @@
   border: 1.5px solid rgba(255, 255, 255, 0.72);
   color: #ffffff;
 }
+
+/* ══════════════════════════════════════════
+   LOGIN NA PÁGINA PRINCIPAL
+══════════════════════════════════════════ */
+
+/* O cartão ficou mais alto: o ecrã rola em telemóveis pequenos e o fundo fica parado */
+.nl-root {
+  overflow-y: auto;
+  align-items: safe center;
+  padding: var(--space-6) 0;
+}
+
+.nl-bg-left,
+.nl-bg-right,
+.nl-overlay { position: fixed; }
+
+.nl-root::after { position: fixed; }
+
+.nl-actions { margin-bottom: var(--space-4); }
+
+.nl-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-4);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--fs-sm);
+}
+
+.nl-divider::before,
+.nl-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nl-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.nl-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 6px 2px;
+}
+
+.nl-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 10, 11, 0.72);
+  color: #ffffff;
+  font-family: var(--font);
+  font-size: var(--fs-md); /* 16px: o iOS não faz zoom ao focar */
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.nl-input:hover { border-color: rgba(255, 255, 255, 0.32); }
+
+.nl-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.nl-input[aria-invalid="true"] { border-color: var(--danger); }
+
+.nl-pass-wrap { position: relative; }
+.nl-pass-wrap .nl-input { padding-right: 96px; }
+
+.nl-pass-toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  height: 44px;
+  min-width: 88px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.nl-pass-toggle:hover { background: rgba(255, 255, 255, 0.06); }
+.nl-pass-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.nl-error {
+  min-height: 1.25em;
+  margin: -4px 0 var(--space-2) 2px;
+  color: #ff8a80; /* vermelho claro: 6.9:1 sobre o fundo */
+  font-size: var(--fs-sm);
+}
+
+.nl-error:empty { min-height: 0; margin: 0; }
+
+.nl-btn-entrar {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  box-shadow: var(--shadow-glow);
+}
+
+.nl-btn-entrar:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.nl-btn-entrar:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+.nl-signup {
+  margin: var(--space-4) 0 var(--space-4);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-sm);
+}
+
+.nl-signup-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-1);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nl-signup-link:hover { text-decoration: underline; }
+.nl-signup-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Telemóvel: cartão mais compacto para caber tudo com pouca rolagem */
+@media (max-width: 600px) and (orientation: portrait) {
+  .nl-root  { padding: var(--space-5) 0; }
+  .nl-logo  { font-size: 2rem; margin-bottom: var(--space-2); }
+  .nl-title { font-size: 2rem; margin-bottom: var(--space-2); }
+  .nl-sub   { margin-bottom: var(--space-4); }
+  .nl-actions { gap: var(--space-2); }
+  .nl-btn   { min-height: 48px; }
+}
