@@ -440,7 +440,8 @@ const Chat = () => {
     document.body.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "none";
 
-    icePromiseRef.current = fetch(`${API_URL}/api/webrtc/ice`)
+    // no-store: as credenciais TURN são temporárias; uma resposta antiga em cache já não serve
+    icePromiseRef.current = fetch(`${API_URL}/api/webrtc/ice`, { cache: "no-store" })
       .then((r) => r.json().catch(() => null))
       .then((d) => {
         if (d?.iceServers && Array.isArray(d.iceServers) && d.iceServers.length) {
