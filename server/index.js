@@ -210,45 +210,74 @@ app.get('/api/health/db/config', requireAdmin, (req, res) => {
   });
 });
 
-const buildTurnIceServers = () => {
-  const useHmac = String(process.env.TURN_USE_HMAC || '').toLowerCase() === 'true';
-  let username;
-  let credential;
+// ── TURN (retransmissão de vídeo quando a ligação direta falha: 4G/5G, routers restritivos) ──
+// O openrelay.metered.ca foi desligado (o domínio aponta para 192.0.2.1), por isso já não é usado.
+// Ordem: 1) Cloudflare TURN (CLOUDFLARE_TURN_KEY_ID + CLOUDFLARE_TURN_API_TOKEN)
+//        2) servidor próprio, ex. coturn (TURN_URLS + TURN_USERNAME/TURN_CREDENTIAL ou TURN_USE_HMAC/TURN_SHARED_SECRET)
+const TURN_TTL_SECONDS = 24 * 3600;
+let cloudflareTurnCache = { servers: null, expiresAt: 0 };
 
-  if (useHmac) {
-    const secret = process.env.TURN_SHARED_SECRET || 'openrelayprojectsecret';
-    const expiresAt = Math.floor(Date.now() / 1000) + 3600;
-    const identity = process.env.TURN_HMAC_IDENTITY || 'bafly';
-    username = `${expiresAt}:${identity}`;
-    credential = crypto.createHmac('sha1', secret).update(username).digest('base64');
-  } else {
-    username = process.env.TURN_USERNAME || 'openrelayproject';
-    credential = process.env.TURN_CREDENTIAL || 'openrelayprojectsecret';
+const fetchCloudflareTurn = async () => {
+  const keyId = process.env.CLOUDFLARE_TURN_KEY_ID;
+  const token = process.env.CLOUDFLARE_TURN_API_TOKEN;
+  if (!keyId || !token) return null;
+  // Reutiliza as credenciais até faltar 1h para expirarem
+  if (cloudflareTurnCache.servers && Date.now() < cloudflareTurnCache.expiresAt) return cloudflareTurnCache.servers;
+  try {
+    const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(keyId)}/credentials/generate-ice-servers`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ttl: TURN_TTL_SECONDS }),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    const list = Array.isArray(data.iceServers) ? data.iceServers : (data.iceServers ? [data.iceServers] : []);
+    const servers = list.filter((s) => s && s.urls);
+    cloudflareTurnCache = { servers, expiresAt: Date.now() + (TURN_TTL_SECONDS - 3600) * 1000 };
+    return servers;
+  } catch (err) {
+    console.error('[TURN] Cloudflare falhou:', err.message);
+    return cloudflareTurnCache.servers; // credenciais antigas ainda podem ser válidas
   }
-
-  return [
-    { urls: 'turn:openrelay.metered.ca:80',                      username, credential },
-    { urls: 'turn:openrelay.metered.ca:80?transport=udp',        username, credential },
-    { urls: 'turn:openrelay.metered.ca:443',                     username, credential },
-    { urls: 'turn:openrelay.metered.ca:443?transport=tcp',       username, credential },
-    { urls: 'turns:openrelay.metered.ca:443',                    username, credential },
-    { urls: 'turns:openrelay.metered.ca:443?transport=tcp',      username, credential },
-  ];
 };
 
-app.get('/api/webrtc/ice', (req, res) => {
-  res.set('Cache-Control', 'public, max-age=3600');
+const buildCustomTurn = () => {
+  const urls = String(process.env.TURN_URLS || '').split(',').map((u) => u.trim()).filter(Boolean);
+  if (!urls.length) return [];
+  let username;
+  let credential;
+  if (String(process.env.TURN_USE_HMAC || '').toLowerCase() === 'true' && process.env.TURN_SHARED_SECRET) {
+    const expiresAt = Math.floor(Date.now() / 1000) + TURN_TTL_SECONDS;
+    username = `${expiresAt}:${process.env.TURN_HMAC_IDENTITY || 'bafly'}`;
+    credential = crypto.createHmac('sha1', process.env.TURN_SHARED_SECRET).update(username).digest('base64');
+  } else {
+    username = process.env.TURN_USERNAME;
+    credential = process.env.TURN_CREDENTIAL;
+  }
+  if (!username || !credential) return [];
+  return [{ urls, username, credential }];
+};
+
+const buildTurnIceServers = async () => {
+  const cf = await fetchCloudflareTurn();
+  if (cf && cf.length) return cf;
+  const custom = buildCustomTurn();
+  if (!custom.length) console.warn('[TURN] Sem servidor TURN configurado: chamadas entre redes móveis podem não ligar.');
+  return custom;
+};
+
+app.get('/api/webrtc/ice', async (req, res) => {
+  // Credenciais temporárias: não guardar em caches partilhadas
+  res.set('Cache-Control', 'private, max-age=300');
   const iceServers = [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
-    { urls: 'stun:stun2.l.google.com:19305' },
-    { urls: 'stun:stun3.l.google.com:19302' },
-    { urls: 'stun:stun4.l.google.com:19302' },
     { urls: 'stun:stun.cloudflare.com:3478' },
-    ...buildTurnIceServers()
+    ...(await buildTurnIceServers()),
   ];
   return res.json({ iceServers });
 });
+
 
 
 const geoCache = new Map();

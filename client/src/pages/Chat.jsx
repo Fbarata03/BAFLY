@@ -17,10 +17,8 @@ const ICE_SERVERS = {
     { urls: "stun:stun3.l.google.com:19302" },
     { urls: "stun:stun4.l.google.com:19302" },
     { urls: "stun:stun.cloudflare.com:3478" },
-    // Public TURN fallback (openrelay demo — used when server ICE fetch fails)
-    { urls: "turn:openrelay.metered.ca:80",               username: "openrelayproject", credential: "openrelayprojectsecret" },
-    { urls: "turn:openrelay.metered.ca:443",              username: "openrelayproject", credential: "openrelayprojectsecret" },
-    { urls: "turn:openrelay.metered.ca:443?transport=tcp",username: "openrelayproject", credential: "openrelayprojectsecret" },
+    // Sem TURN aqui: as credenciais TURN vêm sempre da API (/api/webrtc/ice).
+    // O openrelay.metered.ca foi desligado e deixou de servir.
   ],
 };
 

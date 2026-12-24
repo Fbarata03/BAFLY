@@ -35,8 +35,9 @@
   position: absolute;
   bottom: 20px;
   right: 20px;
-  width: 55px;
-  height: 74px;
+  width: 240px;
+  height: 180px;
+  cursor: pointer;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid var(--border-strong);
@@ -269,9 +270,13 @@
   z-index: 5;
 }
 
+/* Fica dentro da janela pequena (canto inferior direito), sem tapar a outra etiqueta */
 .label-you {
-  bottom: 10px;
-  left: 10px;
+  bottom: 28px;
+  left: auto;
+  right: 28px;
+  z-index: 11;
+  pointer-events: none;
 }
 
 /* Mute indicators */
@@ -412,4 +417,80 @@
     height: min(24vw, 120px);
     border-radius: 12px;
   }
+}
+
+
+/* ══════════════════════════════════════════
+   TROCA DE VÍDEOS (tipo WhatsApp)
+   A minha câmara passa para ecrã inteiro e a outra pessoa para a janela pequena
+══════════════════════════════════════════ */
+.local-video-floating:focus-visible,
+.is-swapped .remote-video-wrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.is-swapped .local-video-floating {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 1;
+  cursor: default;
+  animation: vg-swap-in 220ms ease-out;
+}
+
+.is-swapped .remote-video-wrapper {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 240px;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: #111;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  cursor: pointer;
+  animation: vg-swap-in 220ms ease-out;
+}
+
+/* Na janela pequena só cabe o ícone, não o texto de estado */
+.is-swapped .placeholder-text,
+.is-swapped .cam-off-name,
+.is-swapped .cam-off-status { display: none; }
+.is-swapped .placeholder-icon-circle { width: 44px; height: 44px; margin: 0; }
+.is-swapped .placeholder-icon-circle span { font-size: 22px; }
+
+@keyframes vg-swap-in {
+  from { opacity: 0.3; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .is-swapped .remote-video-wrapper {
+    inset: auto;
+    width: min(28vw, 105px);
+    height: min(37vw, 140px);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+    z-index: 60;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .is-swapped .remote-video-wrapper {
+    width: min(18vw, 90px);
+    height: min(24vw, 120px);
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-swapped .local-video-floating,
+  .is-swapped .remote-video-wrapper { animation: none; }
 }

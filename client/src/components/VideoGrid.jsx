@@ -40,6 +40,9 @@ const VideoGrid = ({
   // 'br' | 'bl' | 'tr' | 'tl'
   const [pipCorner, setPipCorner] = useState('br');
   const [isDragging, setIsDragging] = useState(false);
+  // Como no WhatsApp: tocar na janela pequena troca quem aparece em grande
+  const [swapped, setSwapped] = useState(false);
+  const toggleSwap = () => setSwapped((v) => !v);
   const pipRef = useRef(null);
   const dragRef = useRef(null);
 
@@ -106,6 +109,7 @@ const VideoGrid = ({
 
     if (!dragRef.current.moved) {
       dragRef.current = null;
+      if (!swapped) toggleSwap();
       return;
     }
 
@@ -131,7 +135,7 @@ const VideoGrid = ({
     dragRef.current = null;
   };
 
-  const pipInlineStyle = isMobile
+  const pipInlineStyle = isMobile && !swapped
     ? {
         ...cornerStyle(pipCorner),
         cursor: isDragging ? 'grabbing' : 'grab',
@@ -142,9 +146,17 @@ const VideoGrid = ({
     : {};
 
   return (
-    <div className="video-main-area" onClick={onTap}>
-      {/* Stranger Video (Background/Main) */}
-      <div className="remote-video-wrapper">
+    <div className={`video-main-area${swapped ? ' is-swapped' : ''}`} onClick={onTap}>
+      {/* Stranger Video (Background/Main) — vira a janela pequena quando trocado */}
+      <div
+        className="remote-video-wrapper"
+        style={swapped && isMobile ? cornerStyle(pipCorner) : undefined}
+        onClick={swapped ? (e) => { e.stopPropagation(); toggleSwap(); } : undefined}
+        role={swapped ? 'button' : undefined}
+        tabIndex={swapped ? 0 : undefined}
+        aria-label={swapped ? 'Voltar a ver a outra pessoa em grande' : undefined}
+        onKeyDown={swapped ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSwap(); } } : undefined}
+      >
         {(status === 'searching' || status === 'disconnected' || (status === 'connected' && !remoteVideoActive && !remoteVideoOff)) && (
           <div className="video-placeholder-main">
             <div className="placeholder-icon-circle">
@@ -217,8 +229,18 @@ const VideoGrid = ({
         ref={pipRef}
         className="local-video-floating"
         style={pipInlineStyle}
-        onTouchStart={isMobile ? handleTouchStart : undefined}
-        onTouchEnd={isMobile ? handleTouchEnd : undefined}
+        onTouchStart={isMobile && !swapped ? handleTouchStart : undefined}
+        onTouchEnd={isMobile && !swapped ? handleTouchEnd : undefined}
+        onClick={(e) => {
+          if (swapped) return; // em grande: o toque vai para os controlos
+          e.stopPropagation();
+          if (!isMobile) toggleSwap(); // no telemóvel a troca é feita no touchend
+        }}
+        role={swapped ? undefined : 'button'}
+        tabIndex={swapped ? undefined : 0}
+        aria-label={swapped ? undefined : 'Ver-me em grande'}
+        title={swapped ? undefined : 'Toca para te veres em grande'}
+        onKeyDown={swapped ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSwap(); } }}
       >
         <div className="local-video-inner">
           <video ref={localVideoRef} autoPlay muted playsInline className="local-video-feed" />
@@ -268,8 +290,8 @@ const VideoGrid = ({
               </>
             )}
           </div>
-          <div className="label-stranger">DESCONHECIDO</div>
-          <div className="label-you">TU</div>
+          <div className="label-stranger">{swapped ? 'TU' : 'DESCONHECIDO'}</div>
+          <div className="label-you">{swapped ? 'DESCONHECIDO' : 'TU'}</div>
         </>
       )}
     </div>
