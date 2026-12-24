@@ -53,7 +53,7 @@ const VideoGrid = ({
 
     const dx = Math.abs(touch.clientX - dragRef.current.startX);
     const dy = Math.abs(touch.clientY - dragRef.current.startY);
-    if (dx > 6 || dy > 6) dragRef.current.moved = true;
+    if (dx > 10 || dy > 10) dragRef.current.moved = true;
     if (!dragRef.current.moved) return;
 
     e.preventDefault(); // stop page scroll while dragging
@@ -107,11 +107,13 @@ const VideoGrid = ({
     if (!dragRef.current) return;
     setIsDragging(false);
 
+    // Toque simples: a troca é feita no onClick. Se fosse feita aqui, o clique que o
+    // telemóvel envia a seguir caía na outra janela e desfazia logo a troca.
     if (!dragRef.current.moved) {
       dragRef.current = null;
-      if (!swapped) toggleSwap();
       return;
     }
+    e.preventDefault(); // foi arrastar: não gerar clique
 
     const containerRect = pipRef.current.parentElement.getBoundingClientRect();
     const pipW = pipRef.current.offsetWidth;
@@ -234,7 +236,7 @@ const VideoGrid = ({
         onClick={(e) => {
           if (swapped) return; // em grande: o toque vai para os controlos
           e.stopPropagation();
-          if (!isMobile) toggleSwap(); // no telemóvel a troca é feita no touchend
+          toggleSwap();
         }}
         role={swapped ? undefined : 'button'}
         tabIndex={swapped ? undefined : 0}
